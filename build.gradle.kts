@@ -4,7 +4,7 @@ plugins {
     java
     `maven-publish`
     id("com.github.johnrengelman.shadow") version "7.1.2" apply false
-    id("io.papermc.paperweight.patcher") version "1.3.9-SNAPSHOT"
+    id("io.papermc.paperweight.patcher") version "1.5.0"
 }
 
 repositories {
@@ -52,6 +52,7 @@ subprojects {
         maven("https://hub.spigotmc.org/nexus/content/groups/public/")
         maven("https://jitpack.io")
         maven("https://repo.codemc.io/repository/maven-public/")
+        maven("https://maven.fabricmc.net/")
     }
 }
 
@@ -62,7 +63,7 @@ paperweight {
     decompileRepo.set("https://maven.quiltmc.org/")
 
     useStandardUpstream("pufferfish") {
-        url.set(github("pufferfish-gg", "Pufferfish"))
+        url.set(github("MartijnMuijsers", "Pufferfish"))
         ref.set(providers.gradleProperty("pufferfishRef"))
 
         withStandardPatcher {
